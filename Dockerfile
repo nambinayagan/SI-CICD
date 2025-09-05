@@ -1,7 +1,11 @@
-FROM node:18-alpine
+FROM ubuntu:latest
+
+# Update package list and install basic utilities
+RUN apt-get update && \
+    apt-get install -y curl
+
+# Set working directory
 WORKDIR /app
-COPY package*.json ./
-RUN npm install
-COPY . .
-EXPOSE 3000
-CMD ["npm", "start"]
+
+# Command to run when container starts
+CMD ["/bin/bash"]
